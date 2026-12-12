@@ -1,12 +1,34 @@
-class chutbook:
+class chatbook:
+  __userid = 0
   def __init__(self):
+    self.__name = 'default username' # now its hidden (encapsulate)
     self.username = ''
     self.password = ''
     self.loggedin = False
-    self.menu() # automaticalluy call the constructor
+    
+    # using double mangling 
+    self.id = chatbook.__userid
+    chatbook.__userid += 1 # so it gives 0 1 2 3 ...
+    
+    # self.menu() # automatically call the constructor
+    
+    # creating static method (dont require self) object nhi dena padta
+  @staticmethod
+  def get_id():
+      return chatbook.__userid
+    
+  @staticmethod
+  def set_id(val):
+      chatbook.__userid = val
+    
+  def get_name(self):
+    return self.__name
+  
+  def set_name(self,value):
+    self.__name = value
     
   def menu(self):
-    user_input = input("""Welcome to chutbook
+    user_input = input("""Welcome to chatbook
                        1. press 1 to signup
                        2. press 2 to signin
                        3. press 3 to write a post
@@ -75,4 +97,4 @@ class chutbook:
       self.signin() # again try to signin
       return
     self.menu()
- # obj = chutbook() 
+ # obj = chatbook() 
