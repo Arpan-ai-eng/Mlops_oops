@@ -1,6 +1,6 @@
 class chatbook:
   __userid = 0
-  def __init__(self):
+  def __init__(self): # __init__() is a dunder method in Python , also called magic methods because Python automatically calls them in certain situations
     self.__name = 'default username' # now its hidden (encapsulate)
     self.username = ''
     self.password = ''
